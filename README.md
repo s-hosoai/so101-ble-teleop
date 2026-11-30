@@ -21,9 +21,9 @@ M5Stack AtomS3 を 2 台使い、[SO-101](https://github.com/TheRobotStudio/SO-A
 |---|---|
 | マイコン | M5Stack AtomS3 x2 |
 | サーボ | Feetech STS3215 x6 (ID 1〜6、1Mbps) |
-| 接続 | AtomS3 **G7 = TX**, **G8 = RX** → 半二重変換付きサーボアダプタ (Waveshare Bus Servo Adapter / FE-URT-1 など) の UART 端子 |
+| 接続 | AtomS3 **G8 = TX**, **G7 = RX** → 半二重変換付きサーボアダプタ (Waveshare Bus Servo Adapter / FE-URT-1 など) の UART 端子 |
 
-> STS3215 は 1 線式の半二重通信です。G7/G8 をサーボ信号線に直結せず、半二重変換を行うアダプタを介してください。GND は共通にします。
+> STS3215 は 1 線式の半二重通信です。G8/G7 をサーボ信号線に直結せず、半二重変換を行うアダプタを介してください。GND は共通にします。
 
 サーボ ID とボーレートは LeRobot の `setup_motors` 実行後の状態 (ID 1〜6 = shoulder_pan, shoulder_lift, elbow_flex, wrist_flex, wrist_roll, gripper / 1Mbps) を前提としています。
 
@@ -92,6 +92,7 @@ src/follower/main.cpp       フォロワー
 ## 使用ライブラリ
 
 - [NimBLE-Arduino](https://github.com/h2zero/NimBLE-Arduino) 1.4
+  - Arduino core 3.x では起動時にクラッシュするため、`platformio.ini` で `espressif32@^6.12.0` (Arduino core 2.0.x) に固定しています
 - [FTServo](https://github.com/ftservo/FTServo_Arduino) (FEETECH 公式)
 - [M5Unified](https://github.com/m5stack/M5Unified)
 
